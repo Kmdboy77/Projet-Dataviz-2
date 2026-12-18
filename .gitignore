@@ -1,0 +1,17 @@
+# Données brutes : trop volumineuses pour GitHub (~100-200 Mo), retéléchargeables par l'ETL
+data/raw/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Systèmes et éditeurs
+.DS_Store
+~$*
+.vscode/
+
+# Front (phase ultérieure)
+node_modules/

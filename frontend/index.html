@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- index.html : la seule page du site. En haut, le sujet et la problématique, puis les 4 graphiques les uns sous les autres.
+     Chaque graphique a sa question, une zone où ECharts le dessine (div class="graphique") et un paragraphe d'explication.
+     Les boutons appellent les fonctions des fichiers js (dessinerTemps, lecture, allerAuPic) avec onclick.
+     En bas on charge ECharts, les données écrites par l'ETL (donnees.js, carte-france.js), puis un fichier js par graphique. -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COVID-19 en France 2020-2023</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>COVID-19 en France (2020-2023)</h1>
+    <nav>
+      <a href="#temps">1. Dans le temps</a>
+      <a href="#vagues">2. Les vagues</a>
+      <a href="#territoires">3. Les territoires</a>
+      <a href="#calendrier">4. Jour après jour</a>
+      <a href="#bibliographie">Bibliographie</a>
+    </nav>
+  </header>
+
+  <main>
+    <p><strong>Sujet :</strong> COVID-19, comprendre l'évolution de la pandémie et l'impact des mesures sanitaires en France.</p>
+    <p><strong>Problématique :</strong> dans quelle mesure les mesures sanitaires et la campagne de vaccination
+    ont-elles accompagné l'évolution de la pandémie de COVID-19 en France entre 2020 et 2023 ?</p>
+    <p><strong>Hypothèse :</strong> les campagnes de vaccinations ont accompagné un affaiblissement des vagues, sans les faire disparaître</p>
+
+    <section id="temps">
+      <h2>1. L'épidémie dans le temps</h2>
+      <p class="question">Question : comment l'épidémie a-t-elle évolué, et que se passe-t-il à l'hôpital quand la vaccination monte ?</p>
+      <div class="commandes">
+        <button type="button" onclick="dessinerTemps('jour')">Par jour</button>
+        <button type="button" onclick="dessinerTemps('semaine')">Par semaine</button>
+        <button type="button" onclick="dessinerTemps('mois')">Par mois</button>
+        <button type="button" onclick="dessinerTemps('annee')">Par année</button>
+        Affichage : <strong id="texte-pas"></strong>
+      </div>
+      <div id="graphique-temps" class="graphique"></div>
+      <ul class="explication">
+        <li>ETL : extract, transform, load est un processus en 3 étapes qui permet de préparer les données pour l'analyse</li>
+        <li>Santé publique France : source de donnée sur les admissions aux hopitaux, les décès par département et par jour</li>
+        <li>Our World In Data : source de donnée sur la vaccination et la population avec dose</li>
+        <li>À retenir : les confinements ont eu lieu avant la vaccination de masse</li>
+      </ul>
+    </section>
+
+    <section id="vagues">
+      <h2>2. Les vagues</h2>
+      <p class="question">Question : quand l'épidémie a-t-elle frappé, et à quelle force ?</p>
+      <div id="graphique-vagues" class="graphique"></div>
+      <ul class="explication">
+        <li>Une vague : les admissions montent puis redescendent</li>
+        <li>Barres orange : admissions par jour au sommet de chaque vague</li>
+        <li>Vague 1 (avril 2020) : la plus forte, 3 578 admissions par jour, personne n'est vacciné</li>
+        <li>Vague 4 (août 2021) : la plus faible, 905 admissions par jour, 57 % de vaccinés complets</li>
+        <li>Vague 5 (février 2022) : 2 917 admissions par jour, plus de 76 % de vaccinés complets. une hausse à cause du nouveau variant du covid moins mortelle et plus contagieux</li>
+        <li>À retenir : les vagues reviennent malgré la vaccination</li>
+      </ul>
+    </section>
+
+    <section id="territoires">
+      <h2>3. Les territoires</h2>
+      <p class="question">Question : où, et à quel moment, l'épidémie a-t-elle fait le plus de victimes ?</p>
+      <div class="commandes">
+        <button type="button" id="bouton-lecture" onclick="lecture()">Lecture</button>
+        <input type="range" id="curseur-carte" min="0" value="0" oninput="changerSemaine()">
+        <strong id="texte-semaine"></strong>
+        <br>
+        Aller au pic d'une vague :
+        <button type="button" onclick="allerAuPic(0)">V1</button>
+        <button type="button" onclick="allerAuPic(1)">V2</button>
+        <button type="button" onclick="allerAuPic(2)">V3</button>
+        <button type="button" onclick="allerAuPic(3)">V4</button>
+        <button type="button" onclick="allerAuPic(4)">V5</button>
+        <button type="button" onclick="allerAuPic(5)">V6</button>
+        <button type="button" onclick="allerAuPic(6)">V7</button>
+        <button type="button" onclick="allerAuPic(7)">V8</button>
+      </div>
+      <div id="graphique-carte" class="graphique grand"></div>
+      <ul class="explication">
+        <li>Un rond : un département</li>
+        <li>Taille du rond : morts du Covid à l'hôpital depuis mars 2020</li>
+        <li>Attention : on compte des personnes, un département très peuplé a un plus gros rond</li>
+      </ul>
+    </section>
+
+    <section id="calendrier">
+      <h2>4. Jour après jour</h2>
+      <p class="question">Question : jour après jour, quand le virus a-t-il le plus circulé chez les personnes?</p>
+      <div id="graphique-calendrier" class="graphique grand"></div>
+      <ul class="explication">
+        <li>Un carré : un jour</li>
+        <li>Plus il est foncé, plus il y a de personnes</li>
+        <li>Record : lundi 24 janvier 2022, 568 310 cas (cinquième vague)</li>
+        <li>Lignes plus claires : les dimanches, on se teste moins</li>
+        <li>Carré vide : pas de chiffre ce jour-là</li>
+      </ul>
+    </section>
+    <section id="bibliographie">
+      <h2>Bibliographie</h2>
+      <ul class="explication">
+        <li>Santé publique France, indicateurs Covid-19 en France par jour (cas positifs, admissions, décès à l'hôpital) : <a href="https://www.data.gouv.fr/fr/datasets/r/f335f9ea-86e3-4ffa-9684-93c009d5e617">data.gouv.fr</a></li>
+        <li>Santé publique France, données hospitalières Covid-19 par département : <a href="https://www.data.gouv.fr/fr/datasets/r/5c4e1452-3850-4b59-b11c-3dd51d7fb8b5">data.gouv.fr</a></li>
+        <li>Our World in Data, Coronavirus (COVID-19) data, colonnes de vaccination : <a href="https://github.com/owid/covid-19-data">github.com/owid/covid-19-data</a></li>
+        <li>Grégoire David, contours des départements français (source IGN) : <a href="https://github.com/gregoiredavid/france-geojson">github.com/gregoiredavid/france-geojson</a></li>
+        <li>Dates des confinements et des mesures : décrets et communiqués officiels, cités ligne par ligne dans le fichier data/evenements.csv</li>
+        <li>Outils : Apache ECharts pour les graphiques, Python avec pandas et scipy pour l'ETL, SQLite pour la base de données</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Membres : Daisy, Keyveen et Yanis</footer>
+
+  <script src="js/echarts.min.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/carte-france.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/temps.js"></script>
+  <script src="js/vagues.js"></script>
+  <script src="js/carte.js"></script>
+  <script src="js/calendrier.js"></script>
+</body>
+</html>
